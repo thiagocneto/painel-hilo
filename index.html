@@ -90,7 +90,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 </style>
 </head>
 <body>
-<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 10/12/2026 16:06</span></div>
+<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 10/12/2026 17:19</span></div>
 <div class="wrap">
   <div class="card"><p class="sub" id="resumo">Carregando…</p></div>
 
@@ -102,8 +102,11 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
       <option value="so_vl">Sell Out (R$)</option><option value="si_vl">Sell In (R$)</option>
       <option value="so_eq">Sell Out (equivalentes)</option><option value="si_eq">Sell In (equivalentes)</option></select></label>
     <label>Período<select id="f-per">
-      <option value="FY">Ano completo (FY)</option><option value="YTD">YTD (jan–nov)</option><option value="YTG">YTG (dez)</option>
+      <option value="FY">Ano completo (FY)</option><option value="YTD">YTD</option><option value="YTG">YTG</option>
       <option value="Q1">Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select></label>
+    <label>Actual até (corte YTD/YTG)<select id="f-corte"><option value="">Automático (mês no nome do cenário)</option>
+      <option value="1">jan</option><option value="2">fev</option><option value="3">mar</option><option value="4">abr</option><option value="5">mai</option><option value="6">jun</option>
+      <option value="7">jul</option><option value="8">ago</option><option value="9">set</option><option value="10">out</option><option value="11">nov</option><option value="12">dez</option></select></label>
     <label>Categoria<select id="f-cat"></select></label>
     <label>Marca<select id="f-marca"></select></label>
     <label>Canal<select id="f-canal"></select></label>
@@ -148,7 +151,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 
   <div class="card">
     <h2>Mês a mês por cenário · <span class="lbl-met">—</span></h2>
-    <p class="note">YTD e YTG são médias mensais (YTD jan–nov, YTG dez); YTD x YTG é a variação da média YTG sobre a YTD. Cresc. FY compara o FY com o ano anterior: versões de um ano contra o realizado do ano anterior (“AAAA | Real”) ou, se não houver, contra o cenário principal daquele ano. Clique num cenário para torná-lo o principal.</p>
+    <p class="note">YTD e YTG são médias mensais (<span class="lbl-corte">YTD jan–nov, YTG dez</span>); YTD x YTG é a variação da média YTG sobre a YTD. Cresc. FY compara o FY com o ano anterior: versões de um ano contra o realizado do ano anterior (“AAAA | Real”) ou, se não houver, contra o cenário principal daquele ano. Clique num cenário para torná-lo o principal.</p>
     <div class="tw"><table><thead><tr id="h-mat"></tr></thead><tbody id="t-mat"></tbody></table></div>
     <p class="empty vhint">Nenhuma versão marcada. Marque as versões em “Versões nas tabelas”.</p>
   </div>
@@ -175,7 +178,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 
   <details><summary>Definições</summary><ul>
     <li>Cada cenário é uma base importada com o nome dado na importação.</li>
-    <li>YTD = janeiro a novembro; YTG = dezembro.</li>
+    <li>YTD = meses de actual (janeiro até o mês escolhido em “Actual até”); YTG = meses restantes do ano. No modo automático, o corte é o mês escrito no nome do cenário principal (ex.: “2026 | Nov Actual…” → actual até nov; “2027 | Jan Actual…” → actual até jan). Cenário sem mês no nome (ex.: “2025 | Real”) conta o ano todo como actual.</li>
     <li>SIT = estoque ÷ sell out médio × 30: em R$ na visão Invoice; em unidades equivalentes na visão Unidades.</li>
     <li>Equivalentes = unidades × fator de vials do produto (cadastros/produtos.csv e cadastros/fatores_vials.csv). Kits com duas marcas (Firm &amp; Lyft) contam unidades nas duas marcas; o valor em R$ fica só na marca principal.</li>
     <li>“Só marcas ativas” segue cadastros/status_marcas.csv. “TDDS” = todas as categorias exceto IA.</li>
@@ -361,6 +364,8 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 
   const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   const PER = {FY:[1,2,3,4,5,6,7,8,9,10,11,12], YTD:[1,2,3,4,5,6,7,8,9,10,11], YTG:[12], Q1:[1,2,3], Q2:[4,5,6], Q3:[7,8,9], Q4:[10,11,12]};
+  const MES_TXT = {jan:1,fev:2,feb:2,mar:3,abr:4,apr:4,mai:5,may:5,jun:6,jul:7,ago:8,aug:8,set:9,sep:9,out:10,oct:10,nov:11,dez:12,dec:12};
+  const corteDe = (nome) => { const m = String(nome || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/(^|[^a-z])(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|jan|fev|feb|mar|abr|apr|mai|may|jun|jul|ago|aug|set|sep|out|oct|nov|dez|dec)(?![a-z])/); return m ? MES_TXT[m[2].slice(0, 3)] : 12; };
   const MET = {so_vl:'Sell Out (R$)', si_vl:'Sell In (R$)', so_eq:'Sell Out (equivalentes)', si_eq:'Sell In (equivalentes)'};
   const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
   const nf1 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 1, minimumFractionDigits: 1});
@@ -381,7 +386,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 
   const pad = {cen: CENARIOS.includes(RAW.padrao.cen) ? RAW.padrao.cen : CENARIOS[CENARIOS.length - 1],
     cmp: CENARIOS.includes(RAW.padrao.cmp) ? RAW.padrao.cmp : CENARIOS[0],
-    met: 'so_vl', per: 'FY', cat: '', marca: '', canal: '', cliente: '', produto: '', tipo: '', ativa: true, visao: 'vl', versoes: []};
+    met: 'so_vl', per: 'FY', cat: '', marca: '', canal: '', cliente: '', produto: '', tipo: '', ativa: true, visao: 'vl', versoes: [], corte: ''};
   let S = {...pad};
   const keep = (r) => (!S.cat || (S.cat === 'TDDS' ? r.categoria !== 'IA' : r.categoria === S.cat)) && (!S.marca || r.marca === S.marca) &&
     (!S.canal || r.canal === S.canal) && (S.produto || !S.cliente || r.cliente === S.cliente) && (!S.produto || r.codigo === S.produto) &&
@@ -403,7 +408,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
   montarCenarios();
   fill('#f-cat', uniq('categoria'), 'Todas', [['TDDS', 'TDDS (todas sem IA)']]);
   fill('#f-marca', uniq('marca'), 'Todas'); fill('#f-canal', uniq('canal'), 'Todos'); fill('#f-cliente', uniq('cliente'), 'Todos');
-  [['#f-cen','cen'],['#f-cmp','cmp'],['#f-met','met'],['#f-per','per'],['#f-cat','cat'],['#f-marca','marca'],['#f-canal','canal'],['#f-cliente','cliente'],['#f-tipo','tipo']]
+  [['#f-cen','cen'],['#f-cmp','cmp'],['#f-met','met'],['#f-per','per'],['#f-corte','corte'],['#f-cat','cat'],['#f-marca','marca'],['#f-canal','canal'],['#f-cliente','cliente'],['#f-tipo','tipo']]
     .forEach(([id, k]) => $(id).addEventListener('change', (e) => set({[k]: e.target.value})));
   $('#f-ativa').addEventListener('change', (e) => set({ativa: e.target.checked}));
   $('#reset').addEventListener('click', () => set({...pad}));
@@ -490,6 +495,13 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     tr.addEventListener('click', () => set({cen})); return tr; };
 
   function render() {
+    const c = S.corte ? +S.corte : corteDe(S.cen);
+    PER.YTD = MESES.map((_, i) => i + 1).filter((m) => m <= c); PER.YTG = MESES.map((_, i) => i + 1).filter((m) => m > c);
+    const faixa = (ms) => ms.length ? (ms.length === 1 ? MESES[ms[0] - 1] : MESES[ms[0] - 1] + '–' + MESES[ms[ms.length - 1] - 1]) : 'sem meses';
+    $('#f-per option[value="YTD"]').textContent = 'YTD (' + faixa(PER.YTD) + ')'; $('#f-per option[value="YTG"]').textContent = 'YTG (' + faixa(PER.YTG) + ')';
+    $('#f-corte option[value=""]').textContent = 'Automático (' + MESES[corteDe(S.cen) - 1] + ', pelo nome do cenário)';
+    $$('.lbl-corte').forEach((e) => { e.textContent = 'YTD ' + faixa(PER.YTD) + ', YTG ' + faixa(PER.YTG); });
+    $('#f-corte').value = S.corte; $('#f-corte').classList.toggle('on', !!S.corte);
     $('#f-cen').value = S.cen; $('#f-cmp').value = S.cmp; $('#f-met').value = S.met; $('#f-per').value = S.per;
     $('#f-cat').value = S.cat; $('#f-marca').value = S.marca; $('#f-canal').value = S.canal; $('#f-cliente').value = S.cliente; $('#f-tipo').value = S.tipo;
     $('#f-ativa').checked = S.ativa;
@@ -529,11 +541,11 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     const fyOf = (c) => dados.has(c) ? dados.get(c).reduce((s, g) => s + g[S.met], 0) : null;
     const ref = (ano) => { const real = `${ano - 1} | Real`; if (CENARIOS.includes(real)) return real;
       return String(S.cen).startsWith(String(ano - 1)) ? S.cen : CENARIOS.filter((c) => c.startsWith(String(ano - 1))).pop(); };
-    const avg = (arr, m2) => m2.reduce((s, m) => s + arr[m - 1], 0) / m2.length;
+    const avg = (arr, m2) => m2.length ? m2.reduce((s, m) => s + arr[m - 1], 0) / m2.length : null;
     $('#t-mat').replaceChildren(...vers.map((c) => {
       const v = dados.get(c).map((g) => g[S.met]), fy = v.reduce((s, x) => s + x, 0), ano = +c.slice(0, 4);
       const rc = ref(ano), base = rc && rc !== c ? fyOf(rc) : null, cr = base ? vr(fy, base) : null;
-      const ytd = avg(v, PER.YTD), ytg = avg(v, PER.YTG), yx = ytd ? ytg / ytd - 1 : null;
+      const ytd = avg(v, PER.YTD), ytg = avg(v, PER.YTG), yx = ytd && ytg != null ? ytg / ytd - 1 : null;
       return linha(c, v, ['Q1','Q2','Q3','Q4'].map((q) => PER[q].reduce((s, m) => s + v[m - 1], 0)),
         [el('td', n0(fy), 'tot'), el('td', pct(cr), cls(cr)), el('td', n0(ytd), 'avg'), el('td', n0(ytg), 'avg'), el('td', pct0(yx), 'avg ' + cls(yx))]);
     }));
