@@ -91,7 +91,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 </style>
 </head>
 <body>
-<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 10/12/2026 17:33</span></div>
+<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 10/12/2026 17:34</span></div>
 <div class="wrap">
   <div class="card"><p class="sub" id="resumo">Carregando…</p></div>
 
@@ -160,7 +160,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
   <div class="card">
     <div class="cardhead">
       <div><h2>SIT (dias) · mês a mês por cenário · <span class="lbl-sit">—</span></h2>
-      <p class="note">Estoque ÷ sell out médio × 30 — em R$ na visão Invoice, em unidades equivalentes na visão Unidades. Q1–Q4, FY, YTD e YTG são a média ponderada dos meses.</p></div>
+      <p class="note">Estoque ÷ sell out médio × 30 — em R$ na visão Invoice, em unidades equivalentes na visão Unidades. Q1–Q4 mostram o SIT do último mês do trimestre (mar, jun, set, dez); FY, YTD e YTG são a média ponderada dos meses.</p></div>
       <div class="seg"><button data-visao="un">Unidades</button><button data-visao="vl">Invoice (R$)</button></div>
     </div>
     <div class="tw"><table><thead><tr id="h-sit"></tr></thead><tbody id="t-sit"></tbody></table></div>
@@ -549,7 +549,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     }));
     const sitP = (mm, m2) => sitOf(m2.reduce((s, m) => s + mm[m - 1][es], 0), m2.reduce((s, m) => s + mm[m - 1][sm], 0));
     $('#t-sit').replaceChildren(...vers.map((c) => { const mm = dados.get(c);
-      return linha(c, mm.map((g) => sitOf(g[es], g[sm])), ['Q1','Q2','Q3','Q4'].map((q) => sitP(mm, PER[q])),
+      return linha(c, mm.map((g) => sitOf(g[es], g[sm])), ['Q1','Q2','Q3','Q4'].map((q) => sitP(mm, PER[q].slice(-1))),
         [el('td', n0(sitP(mm, PER.FY)), 'tot'), el('td', n0(sitP(mm, PER.YTD)), 'avg'), el('td', n0(sitP(mm, PER.YTG)), 'avg')]); }));
     $('#t-est').replaceChildren(...vers.map((c) => { const v = dados.get(c).map((g) => g[es]);
       return linha(c, v, [v[2], v[5], v[8], v[11]], [el('td', n0(v[11]), 'tot'), el('td', n0(v.reduce((s, x) => s + x, 0) / 12), 'avg')]); }));
