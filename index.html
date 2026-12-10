@@ -82,7 +82,7 @@ td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-sp
 th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
 tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
 tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--c0);font-weight:600}tr.cmp td{color:var(--muted)}
-td.out{opacity:.45}td.q{background:var(--soft)}.qb{border-left:1px solid var(--line)}
+td.out{opacity:.45}td.q{background:#dbeafe;color:#1e3a8a;font-weight:700}th.q{background:#1d4ed8!important;color:#fff!important}td.q.qb,th.q.qb{border-left:2px solid #1d4ed8}.qb{border-left:1px solid var(--line)}
 td.tot{font-weight:600;border-left:1px solid var(--line)}th.tot{border-left:1px solid var(--line)}td.avg{background:var(--soft)}
 .empty{color:var(--muted);font-size:12px;margin:8px 0 0}
 details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
@@ -90,7 +90,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 </style>
 </head>
 <body>
-<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 10/12/2026 17:21</span></div>
+<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 10/12/2026 17:31</span></div>
 <div class="wrap">
   <div class="card"><p class="sub" id="resumo">Carregando…</p></div>
 
@@ -484,7 +484,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
   }
 
   const header = (id, extra) => $(id).replaceChildren(el('th', 'Cenário'), ...MESES.map((n) => el('th', n)),
-    ...['Q1','Q2','Q3','Q4'].map((q, i) => el('th', q, i === 0 ? 'qb' : '')), ...extra.map(([t, c]) => el('th', t, c || '')));
+    ...['Q1','Q2','Q3','Q4'].map((q, i) => el('th', q, i === 0 ? 'q qb' : 'q')), ...extra.map(([t, c]) => el('th', t, c || '')));
   header('#h-mat', [['FY', 'tot'], ['Cresc. FY'], ['YTD'], ['YTG'], ['YTD x YTG']]);
   header('#h-sit', [['FY', 'tot'], ['YTD'], ['YTG']]);
   header('#h-est', [['FY', 'tot'], ['Média']]);
