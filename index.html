@@ -91,7 +91,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 </style>
 </head>
 <body>
-<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 11/12/2026 09:25</span></div>
+<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 11/12/2026 09:26</span></div>
 <div class="wrap">
   <div class="card"><p class="sub" id="resumo">Carregando…</p></div>
 
@@ -457,7 +457,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     const mm = dados.get(S.cen) || MESES.map(() => ({}));
     const rows = MESES.map((n, i) => ({mes: n, sell_in: mm[i][si] || 0, sell_out: mm[i][so] || 0, sit: sitOf(mm[i][es] || 0, mm[i][sm] || 0), dentro: ms.has(i + 1)}));
     const fv = (v) => un ? short(v) : fmt(v, 'vl');
-    const W = Math.max(300, box.clientWidth), H = 320, m = {t: 26, r: 46, b: 26, l: 64};
+    const W = Math.max(300, box.clientWidth), H = 340, m = {t: 40, r: 46, b: 26, l: 64};
     const x = d3.scaleBand().domain(MESES).range([m.l, W - m.r]).padding(0.3), cx = (r) => x(r.mes) + x.bandwidth() / 2;
     const vmax = d3.max(rows, (r) => Math.max(r.sell_in, r.sell_out)) || 1, vmin = Math.min(0, d3.min(rows, (r) => Math.min(r.sell_in, r.sell_out)));
     const y = d3.scaleLinear().domain([vmin, vmax]).nice().range([H - m.b, m.t]);
@@ -469,14 +469,22 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0));
     svg.append('path').datum(rows).attr('d', d3.area().curve(d3.curveMonotoneX).x(cx).y0(y(0)).y1((r) => y(r.sell_out))).style('fill', 'var(--c1)').style('fill-opacity', 0.25);
     svg.append('path').datum(rows).attr('d', d3.line().curve(d3.curveMonotoneX).x(cx).y((r) => y(r.sell_out))).style('fill', 'none').style('stroke', 'var(--c1)').style('stroke-width', 1.5);
-    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.mes)).attr('width', x.bandwidth())
-      .attr('y', (r) => y(Math.max(0, r.sell_in))).attr('height', (r) => Math.abs(y(r.sell_in) - y(0))).attr('rx', 2)
-      .style('fill', 'var(--c0)').style('opacity', (r) => r.dentro ? 0.9 : 0.3);
+    const defs = svg.append('defs');
+    const gf = defs.append('linearGradient').attr('id', 'hl-front').attr('x1', 0).attr('x2', 1).attr('y1', 0).attr('y2', 0);
+    gf.append('stop').attr('offset', '0%').attr('stop-color', '#3b82f6'); gf.append('stop').attr('offset', '55%').attr('stop-color', '#2563eb'); gf.append('stop').attr('offset', '100%').attr('stop-color', '#1d4ed8');
+    defs.append('filter').attr('id', 'hl-sombra').attr('x', '-30%').attr('y', '-20%').attr('width', '170%').attr('height', '150%')
+      .append('feDropShadow').attr('dx', 3).attr('dy', 4).attr('stdDeviation', 3).attr('flood-color', '#0f172a').attr('flood-opacity', 0.28);
+    const bw = x.bandwidth(), dp = Math.max(3, Math.min(10, bw * 0.22));
+    const barra = svg.append('g').attr('filter', 'url(#hl-sombra)').selectAll('g').data(rows.filter((r) => r.sell_in)).join('g').style('opacity', (r) => r.dentro ? 1 : 0.35);
+    const topo = (r) => y(Math.max(0, r.sell_in)), base = (r) => y(Math.min(0, r.sell_in));
+    barra.append('polygon').attr('points', (r) => { const x0 = x(r.mes) + bw, t0 = topo(r), b0 = base(r); return `${x0},${t0} ${x0 + dp},${t0 - dp} ${x0 + dp},${b0 - dp} ${x0},${b0}`; }).style('fill', '#1e3a8a');
+    barra.append('polygon').attr('points', (r) => { const x0 = x(r.mes), t0 = topo(r); return `${x0},${t0} ${x0 + dp},${t0 - dp} ${x0 + bw + dp},${t0 - dp} ${x0 + bw},${t0}`; }).style('fill', '#93c5fd');
+    barra.append('rect').attr('x', (r) => x(r.mes)).attr('width', bw).attr('y', topo).attr('height', (r) => Math.max(0, base(r) - topo(r))).style('fill', 'url(#hl-front)');
     const ls = rows.filter((r) => r.sit != null);
     svg.append('path').datum(rows).attr('d', d3.line().defined((r) => r.sit != null).x(cx).y((r) => y2(r.sit))).style('fill', 'none').style('stroke', 'var(--c2)').style('stroke-width', 2.5);
-    svg.append('g').selectAll('circle').data(ls).join('circle').attr('cx', cx).attr('cy', (r) => y2(r.sit)).attr('r', 3.5).style('fill', 'var(--c2)');
-    svg.append('g').selectAll('text').data(ls).join('text').attr('x', cx).attr('y', (r) => y2(r.sit) - 9).attr('text-anchor', 'middle')
-      .style('fill', '#1f2328').style('font-weight', 600).style('paint-order', 'stroke').style('stroke', '#fff').style('stroke-width', 3).text((r) => nf0.format(r.sit));
+    svg.append('g').selectAll('circle').data(ls).join('circle').attr('cx', cx).attr('cy', (r) => y2(r.sit)).attr('r', 5).style('fill', 'var(--c2)').style('stroke', '#fff').style('stroke-width', 2);
+    svg.append('g').selectAll('text').data(ls).join('text').attr('x', cx).attr('y', (r) => y2(r.sit) - 12).attr('text-anchor', 'middle')
+      .style('fill', '#9a3412').style('font-size', '16px').style('font-weight', 800).style('paint-order', 'stroke').style('stroke', '#fff').style('stroke-width', 4).style('stroke-linejoin', 'round').text((r) => nf0.format(r.sit));
     const t = tipEl(box);
     svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.mes) - x.step() * x.paddingInner() / 2).attr('width', x.step())
       .attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
