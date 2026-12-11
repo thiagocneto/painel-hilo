@@ -6,7 +6,7 @@
 <title>HI - LO</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <style>
-:root{--bg:#f3f4f6;--panel:#fff;--fg:#1f2328;--muted:#6b7280;--line:#e5e7eb;--soft:#f8fafc;--c0:#2563eb;--c1:#14b8a6;--c2:#f59e0b;--ok:#15803d;--bad:#b91c1c;--head:#1e293b}
+:root{--bg:#f3f4f6;--panel:#fff;--fg:#1f2328;--muted:#6b7280;--line:#e5e7eb;--soft:#f8fafc;--c0:#2563eb;--c1:#0d9488;--so:#0d9488;--si:#2563eb;--sit:#d97706;--c2:#f59e0b;--ok:#15803d;--bad:#b91c1c;--head:#1e293b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 .top{background:var(--head);color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
@@ -58,7 +58,7 @@ input[type=checkbox]{accent-color:var(--c0)}
 /* kpis */
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .kpi{border-top:4px solid var(--line);cursor:pointer}.kpi.sel{border-top-color:var(--c0);box-shadow:inset 0 0 0 1px var(--c0)}
-.kpi .l{font-size:12px;color:var(--muted);margin:0}
+.kpi .l{font-size:13px;color:var(--muted);margin:0;display:flex;align-items:center;gap:6px;font-weight:600}.ico{display:inline-flex;width:20px;height:20px;flex:none}.ico svg{width:100%;height:100%}.kpi.so{border-top-color:var(--so);background:linear-gradient(180deg,#f0fdfa,#fff 60%)}.kpi.so .l{color:var(--so)}.kpi.si{border-top-color:var(--si);background:linear-gradient(180deg,#eff6ff,#fff 60%)}.kpi.si .l{color:var(--si)}.kpi.st{border-top-color:var(--sit);background:linear-gradient(180deg,#fffbeb,#fff 60%)}.kpi.st .l{color:var(--sit)}.kpi.so.sel{box-shadow:inset 0 0 0 2px var(--so)}.kpi.si.sel{box-shadow:inset 0 0 0 2px var(--si)}.tag{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:9px;color:#fff;margin-left:auto}.tag.rs{background:#a16207}.tag.un{background:#475569}.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 6px;border-radius:12px;color:#fff;font-size:.9em}.chip.so{background:var(--so)}.chip.si{background:var(--si)}.chip .ico{width:16px;height:16px}.seg button .ico{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
 .kpi .v{font-size:26px;font-weight:600;margin:6px 0 2px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kpi .c{font-size:12px;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
 .up{color:var(--ok)}.down{color:var(--bad)}.flat{color:var(--muted)}
@@ -91,7 +91,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 </style>
 </head>
 <body>
-<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 10/12/2026 17:34</span></div>
+<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 11/12/2026 09:25</span></div>
 <div class="wrap">
   <div class="card"><p class="sub" id="resumo">Carregando…</p></div>
 
@@ -100,8 +100,8 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     <label>Cenário principal<select id="f-cen"></select></label>
     <label>Comparar com<select id="f-cmp"></select></label>
     <label>Métrica<select id="f-met">
-      <option value="so_vl">Sell Out (R$)</option><option value="si_vl">Sell In (R$)</option>
-      <option value="so_eq">Sell Out (equivalentes)</option><option value="si_eq">Sell In (equivalentes)</option></select></label>
+      <option value="so_vl">💰 Sell Out (R$)</option><option value="si_vl">💰 Sell In (R$)</option>
+      <option value="so_eq">📦 Sell Out (equivalentes)</option><option value="si_eq">📦 Sell In (equivalentes)</option></select></label>
     <label>Período<select id="f-per">
       <option value="FY">Ano completo (FY)</option><option value="YTD">YTD</option><option value="YTG">YTG</option>
       <option value="Q1">Q1</option><option value="Q2">Q2</option><option value="Q3">Q3</option><option value="Q4">Q4</option></select></label>
@@ -134,17 +134,17 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
   </section>
 
   <section class="kpis">
-    <div class="card kpi" data-met="so_vl"><p class="l">Sell Out (R$)</p><p class="v" data-k="so_vl">—</p><p class="c"><span data-kv="so_vl">—</span> vs <span data-kc="so_vl">—</span></p></div>
-    <div class="card kpi" data-met="si_vl"><p class="l">Sell In (R$)</p><p class="v" data-k="si_vl">—</p><p class="c"><span data-kv="si_vl">—</span> vs <span data-kc="si_vl">—</span></p></div>
-    <div class="card kpi" data-met="so_eq"><p class="l">Sell Out (equivalentes)</p><p class="v" data-k="so_eq">—</p><p class="c"><span data-kv="so_eq">—</span> vs <span data-kc="so_eq">—</span></p></div>
-    <div class="card kpi" data-met="si_eq"><p class="l">Sell In (equivalentes)</p><p class="v" data-k="si_eq">—</p><p class="c"><span data-kv="si_eq">—</span> vs <span data-kc="si_eq">—</span></p></div>
-    <div class="card kpi"><p class="l">SIT médio (dias de estoque, <span class="lbl-sit">—</span>)</p><p class="v" data-k="sit">—</p><p class="c"><span data-kv="sit">—</span> dias vs <span data-kc="sit">—</span></p></div>
+    <div class="card kpi so" data-met="so_vl"><p class="l"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Arial,sans-serif">R$</text></svg></span>Sell Out <span class="tag rs">R$</span></p><p class="v" data-k="so_vl">—</p><p class="c"><span data-kv="so_vl">—</span> vs <span data-kc="so_vl">—</span></p></div>
+    <div class="card kpi si" data-met="si_vl"><p class="l"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Arial,sans-serif">R$</text></svg></span>Sell In <span class="tag rs">R$</span></p><p class="v" data-k="si_vl">—</p><p class="c"><span data-kv="si_vl">—</span> vs <span data-kc="si_vl">—</span></p></div>
+    <div class="card kpi so" data-met="so_eq"><p class="l"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="currentColor" fill-opacity=".15"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>Sell Out <span class="tag un">UNID. EQ.</span></p><p class="v" data-k="so_eq">—</p><p class="c"><span data-kv="so_eq">—</span> vs <span data-kc="so_eq">—</span></p></div>
+    <div class="card kpi si" data-met="si_eq"><p class="l"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="currentColor" fill-opacity=".15"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>Sell In <span class="tag un">UNID. EQ.</span></p><p class="v" data-k="si_eq">—</p><p class="c"><span data-kv="si_eq">—</span> vs <span data-kc="si_eq">—</span></p></div>
+    <div class="card kpi st"><p class="l"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="currentColor" fill-opacity=".15"/><path d="M12 7v5l3 2"/></svg></span>SIT médio (dias, <span class="lbl-sit">—</span>)</p><p class="v" data-k="sit">—</p><p class="c"><span data-kv="sit">—</span> dias vs <span data-kc="sit">—</span></p></div>
   </section>
 
   <div class="card">
     <div class="cardhead">
       <div><h2>Sell In, Sell Out e SIT por mês</h2><p class="note">Cenário principal: <span class="lbl-cen">—</span>. Meses fora do período ficam esmaecidos.</p></div>
-      <div class="seg"><button data-visao="un">Unidades</button><button data-visao="vl">Invoice (R$)</button></div>
+      <div class="seg"><button data-visao="un"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="currentColor" fill-opacity=".15"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>Unidades</button><button data-visao="vl"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Arial,sans-serif">R$</text></svg></span>Invoice (R$)</button></div>
     </div>
     <div class="legend"><span><i style="background:var(--c1)"></i>Sell Out (área)</span><span><i style="background:var(--c0)"></i>Sell In (colunas)</span><span><i style="background:var(--c2)"></i>SIT em dias (linha, eixo direito)</span></div>
     <div class="chart" id="combo"></div>
@@ -161,7 +161,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     <div class="cardhead">
       <div><h2>SIT (dias) · mês a mês por cenário · <span class="lbl-sit">—</span></h2>
       <p class="note">Estoque ÷ sell out médio × 30 — em R$ na visão Invoice, em unidades equivalentes na visão Unidades. Q1–Q4 mostram o SIT do último mês do trimestre (mar, jun, set, dez); FY, YTD e YTG são a média ponderada dos meses.</p></div>
-      <div class="seg"><button data-visao="un">Unidades</button><button data-visao="vl">Invoice (R$)</button></div>
+      <div class="seg"><button data-visao="un"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="currentColor" fill-opacity=".15"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>Unidades</button><button data-visao="vl"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Arial,sans-serif">R$</text></svg></span>Invoice (R$)</button></div>
     </div>
     <div class="tw"><table><thead><tr id="h-sit"></tr></thead><tbody id="t-sit"></tbody></table></div>
     <p class="empty vhint">Nenhuma versão marcada.</p>
@@ -171,7 +171,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     <div class="cardhead">
       <div><h2>Estoque no canal · mês a mês por cenário · <span class="lbl-est">—</span></h2>
       <p class="note">Posição no fim de cada mês. Q1–Q4 e FY mostram o estoque de fechamento (último mês do período); Média é a média mensal do ano.</p></div>
-      <div class="seg"><button data-visao="un">Unidades</button><button data-visao="vl">Invoice (R$)</button></div>
+      <div class="seg"><button data-visao="un"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="currentColor" fill-opacity=".15"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>Unidades</button><button data-visao="vl"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Arial,sans-serif">R$</text></svg></span>Invoice (R$)</button></div>
     </div>
     <div class="tw"><table><thead><tr id="h-est"></tr></thead><tbody id="t-est"></tbody></table></div>
     <p class="empty vhint">Nenhuma versão marcada.</p>
@@ -365,6 +365,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 
   const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   const PER = {FY:[1,2,3,4,5,6,7,8,9,10,11,12], YTD:[1,2,3,4,5,6,7,8,9,10,11], YTG:[12], Q1:[1,2,3], Q2:[4,5,6], Q3:[7,8,9], Q4:[10,11,12]};
+  const ICO_COIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" font-family="Arial,sans-serif">R$</text></svg>', ICO_BOX = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z" fill="currentColor" fill-opacity=".15"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>';
   const MET = {so_vl:'Sell Out (R$)', si_vl:'Sell In (R$)', so_eq:'Sell Out (equivalentes)', si_eq:'Sell In (equivalentes)'};
   const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 0});
   const nf1 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits: 1, minimumFractionDigits: 1});
@@ -509,7 +510,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
     $$('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.visao === S.visao));
     $$('.kpi[data-met]').forEach((k) => k.classList.toggle('sel', k.dataset.met === S.met));
     $$('.lbl-cen').forEach((e) => { e.textContent = S.cen; });
-    $$('.lbl-met').forEach((e) => { e.textContent = MET[S.met]; });
+    $$('.lbl-met').forEach((e) => { const so = S.met.startsWith('so'), vl = S.met.endsWith('vl'); e.className = 'lbl-met chip ' + (so ? 'so' : 'si'); e.innerHTML = '<span class="ico">' + (vl ? ICO_COIN : ICO_BOX) + '</span>'; e.append(MET[S.met]); });
     $$('.lbl-sit').forEach((e) => { e.textContent = S.visao === 'un' ? 'por unidades' : 'por valor'; });
     $$('.lbl-est').forEach((e) => { e.textContent = S.visao === 'un' ? 'unidades equivalentes' : 'R$'; });
     $$('.vhint').forEach((p) => { p.hidden = S.versoes.length > 0; });
