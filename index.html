@@ -41,7 +41,7 @@ input[type=checkbox]{accent-color:var(--c0)}
 .chip button{border:0;background:transparent;cursor:pointer;color:var(--muted);font:inherit}
 .vers{grid-column:1/-1;border:0;border-top:1px solid color-mix(in srgb,var(--c0) 30%,var(--line));margin:4px 0 0;padding:8px 0 0}
 .vers legend{font-size:12px;font-weight:600;color:color-mix(in srgb,var(--c0) 55%,var(--fg));padding-right:6px}
-.vlist{display:flex;flex-wrap:wrap;gap:6px 10px}
+.vlist{display:flex;flex-direction:column;gap:6px}.vano{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:6px 8px;border-radius:10px;background:color-mix(in srgb,var(--c0) 5%,#fff);border-left:4px solid var(--ya,var(--c0))}.vano .ano{font-weight:800;font-size:13px;color:#fff;background:var(--ya,var(--c0));border:0;border-radius:6px;padding:4px 10px;cursor:pointer;min-width:58px}.vano .ano:hover{filter:brightness(1.1)}
 .vlist label{flex-direction:row;align-items:center;gap:6px;color:var(--fg);font-weight:400;white-space:nowrap;cursor:pointer;font-size:13px;border:1px solid color-mix(in srgb,var(--c0) 30%,var(--line));border-radius:999px;padding:3px 12px 3px 8px;background:#fff}
 .vlist label.on{background:color-mix(in srgb,var(--c0) 18%,#fff);border-color:var(--c0);font-weight:600}
 .note2{font-size:12px;color:var(--muted)}
@@ -91,7 +91,7 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
 </style>
 </head>
 <body>
-<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 11/12/2026 09:26</span></div>
+<div class="top"><h1>HI - LO</h1><span class="meta">Gerado em 11/12/2026 09:29</span></div>
 <div class="wrap">
   <div class="card"><p class="sub" id="resumo">Carregando…</p></div>
 
@@ -399,10 +399,19 @@ details{font-size:12px;color:var(--muted)}details li{margin:4px 0}
   const uniq = (k) => [...new Set(CLI.map((r) => r[k]))].filter((v) => v && v !== 'N/D').sort((a, b) => a.localeCompare(b, 'pt-BR'));
   const montarCenarios = () => {
     fill('#f-cen', CENARIOS); fill('#f-cmp', CENARIOS);
-    $('#f-vers').replaceChildren(...CENARIOS.map((c) => {
-      const lb = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.value = c;
-      cb.addEventListener('change', () => { const cur = new Set(S.versoes); cb.checked ? cur.add(c) : cur.delete(c); set({versoes: CENARIOS.filter((x) => cur.has(x))}); });
-      lb.append(cb, document.createTextNode(c)); return lb;
+    const anos = [...new Set(CENARIOS.map((c) => c.slice(0, 4)))].sort();
+    const CORES_ANO = ['#64748b', '#0d9488', '#2563eb', '#7c3aed', '#db2777', '#d97706'];
+    $('#f-vers').replaceChildren(...anos.map((a, ia) => {
+      const doAno = CENARIOS.filter((c) => c.slice(0, 4) === a).sort((p, q) => (/real/i.test(q) - /real/i.test(p)) || p.localeCompare(q, 'pt-BR'));
+      const linhaAno = el('div', null, 'vano'); linhaAno.style.setProperty('--ya', CORES_ANO[ia % CORES_ANO.length]);
+      const bt = el('button', a, 'ano'); bt.type = 'button'; bt.title = 'Marcar ou desmarcar todas as versões de ' + a;
+      bt.addEventListener('click', () => { const cur = new Set(S.versoes), todas = doAno.every((c) => cur.has(c)); doAno.forEach((c) => todas ? cur.delete(c) : cur.add(c)); set({versoes: CENARIOS.filter((x) => cur.has(x))}); });
+      linhaAno.append(bt, ...doAno.map((c) => {
+        const lb = el('label'), cb = el('input'); cb.type = 'checkbox'; cb.value = c;
+        cb.addEventListener('change', () => { const cur = new Set(S.versoes); cb.checked ? cur.add(c) : cur.delete(c); set({versoes: CENARIOS.filter((x) => cur.has(x))}); });
+        lb.append(cb, document.createTextNode(c.slice(4).replace(/^\s*[|\-–]\s*/, ''))); lb.title = c; return lb;
+      }));
+      return linhaAno;
     }));
   };
   montarCenarios();
